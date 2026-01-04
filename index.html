@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e91e63;
+            --secondary: #2196f3;
+            --bg: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --radius: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding-bottom: 50px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6200ea 0%, #e91e63 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 15px auto 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-right: 15px;
+            border-right: 5px solid var(--primary);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px rgba(0,0,0,0.05);
+            border-color: var(--secondary);
+        }
+
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .fr {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .ar {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .icon-play {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: #dfe6e9;
+            transition: color 0.3s;
+        }
+
+        .card:hover .icon-play {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            header h1 { font-size: 1.8rem; }
+            .section-box { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BRAVO! en français</h1>
+    <p>Club @dos plus 2 - 2e semestre - Unité 3 - Leçon 1<br>Demander et donner son opinion sur des vêtements</p>
+</header>
+
+<div class="container" id="app"></div>
+
+<script>
+const data = [
+    {
+        title: "1. Noms masculins - أسماء مذكرة",
+        words: [
+            { fr: "un look", ar: "المظهر العام" }, { fr: "des motifs", ar: "زخارف ونقوش" },
+            { fr: "un looké", ar: "شخص مهندم" }, { fr: "un magasin de vêtements", ar: "محل ملابس" },
+            { fr: "un avis", ar: "رأي" }, { fr: "des vêtements chauds", ar: "ملابس ثقيلة" },
+            { fr: "un habit", ar: "زي - ملبس" }, { fr: "des vêtements légers", ar: "ملابس خفيفة" },
+            { fr: "un uniforme", ar: "زي موحد" }, { fr: "un genre", ar: "نوع" },
+            { fr: "un prix", ar: "سعر" }, { fr: "un coloris", ar: "لون" },
+            { fr: "un vendeur", ar: "بائع" }, { fr: "un modèle", ar: "موديل" },
+            { fr: "un client", ar: "زبون" }, { fr: "un style", ar: "نمط" },
+            { fr: "un mannequin", ar: "عارض أزياء" }, { fr: "un désordre", ar: "فوضى" },
+            { fr: "un ornement", ar: "زينة" }, { fr: "un défilé de mode", ar: "عرض أزياء" },
+            { fr: "des dessins", ar: "رسومات" }, { fr: "un concert", ar: "حفل موسيقي" }
+        ]
+    },
+    {
+        title: "2. Noms féminins - أسماء مؤنثة",
+        words: [
+            { fr: "la mode", ar: "الموضة" }, { fr: "une session photo", ar: "جلسة تصوير" },
+            { fr: "une tenue", ar: "زي / ملبس" }, { fr: "une marque", ar: "ماركة" },
+            { fr: "une forme", ar: "شكل" }, { fr: "une boutique", ar: "دكان صغير" },
+            { fr: "une taille", ar: "مقاس" }, { fr: "une matière", ar: "مادة خام" },
+            { fr: "une liste", ar: "قائمة" }, { fr: "une préférence", ar: "تفضيل" },
+            { fr: "une appréciation", ar: "استحسان" }, { fr: "une cabine d'essayage", ar: "غرفة قياس" },
+            { fr: "une couleur", ar: "لون" }, { fr: "une vitrine", ar: "واجهة عرض" },
+            { fr: "une opinion", ar: "رأي" }, { fr: "des manches", ar: "أكمام" }
+        ]
+    },
+    {
+        title: "3. Des vêtements - ملابس",
+        words: [
+            { fr: "un costume", ar: "بدلة" }, { fr: "un pull", ar: "بلوفر" },
+            { fr: "un manteau", ar: "بالطو" }, { fr: "un short", ar: "شورت" },
+            { fr: "un pantalon", ar: "بنطلون" }, { fr: "un chemisier", ar: "بلوزة حريمي" },
+            { fr: "un sweat", ar: "سويت شيرت" }, { fr: "un blouson", ar: "جاكت قصير" },
+            { fr: "un survêtement", ar: "ترنج" }, { fr: "un imperméable", ar: "بالطو مطر" },
+            { fr: "un pyjama", ar: "بيجاما" }, { fr: "une veste", ar: "جاكت" },
+            { fr: "un maillot de bain", ar: "مايوه" }, { fr: "une jupe", ar: "جيبة" },
+            { fr: "un gilet", ar: "جيليه" }, { fr: "une robe", ar: "فستان" },
+            { fr: "un anorak", ar: "سويتر مبطن" }, { fr: "une chemise", ar: "قميص" },
+            { fr: "un tailleur", ar: "تايير" }, { fr: "une blouse", ar: "بلوزة" },
+            { fr: "un jean", ar: "جينز" }, { fr: "des chaussettes", ar: "جورب" },
+            { fr: "un tee-shirt", ar: "تيشرت" }, { fr: "des leggings", ar: "ليجنز" }
+        ]
+    },
+    {
+        title: "4. Verbes - أفعال",
+        words: [
+            { fr: "porter", ar: "يرتدي" }, { fr: "trouver", ar: "يجد" },
+            { fr: "ranger", ar: "يرتب" }, { fr: "essayer", ar: "يقيس" },
+            { fr: "s'habiller", ar: "يلبس ملابسه" }, { fr: "acheter", ar: "يشتري" },
+            { fr: "coûter", ar: "يتكلف" }, { fr: "négocier", ar: "يتفاوض" },
+            { fr: "penser", ar: "يعتقد" }, { fr: "indiquer", ar: "يشير إلى" },
+            { fr: "vendre", ar: "يبيع" }, { fr: "proposer", ar: "يقترح" },
+            { fr: "donner", ar: "يعطي" }, { fr: "admirer", ar: "يعجب بـ" },
+            { fr: "payer", ar: "يدفع" }, { fr: "apprécier", ar: "يستحسن" },
+            { fr: "trier", ar: "يفرز" }, { fr: "exprimer", ar: "يعبر عن" }
+        ]
+    },
+    {
+        title: "5. Adj., adv., prép. et expressions",
+        words: [
+            { fr: "chic", ar: "أنيق" }, { fr: "bleu ciel", ar: "أزرق سماوي" },
+            { fr: "élégant", ar: "أنيق" }, { fr: "en blanc", ar: "باللون الأبيض" },
+            { fr: "joli", ar: "جميل" }, { fr: "adorable", ar: "رائع" },
+            { fr: "seul", ar: "بمفرده" }, { fr: "énorme", ar: "ضخم" },
+            { fr: "uni", ar: "سادة" }, { fr: "trop", ar: "جداً" },
+            { fr: "original", ar: "أصلي" }, { fr: "sans manches", ar: "بدون أكمام" },
+            { fr: "démodé", ar: "موضة قديمة" }, { fr: "vite", ar: "بسرعة" },
+            { fr: "serré", ar: "ضيق" }, { fr: "en allant", ar: "عند الذهاب" },
+            { fr: "large", ar: "واسع" }, { fr: "à la mode", ar: "على الموضة" },
+            { fr: "long / longue", ar: "طويل" }, { fr: "faire les boutiques", ar: "يتسوق" },
+            { fr: "court / courte", ar: "قصير" }, { fr: "aller bien", ar: "يناسب" },
+            { fr: "beau / bel / belle", ar: "جميل" }, { fr: "être fan de", ar: "محب لـ" },
+            { fr: "bon / bonne", ar: "جيد" }, { fr: "Ça te plaît ?", ar: "يعجبك؟" },
+            { fr: "nul / nulle", ar: "سيء" }, { fr: "Ça me va ?", ar: "يناسبني؟" },
+            { fr: "clair", ar: "فاتح" }, { fr: "je ne sais pas", ar: "لا أعرف" },
+            { fr: "foncé", ar: "غامق" }, { fr: "plus tard", ar: "فيما بعد" },
+            { fr: "bleu marine", ar: "كحلي" }
+        ]
+    }
+];
+
+// وظيفة النطق المحسنة مع معالجة تأخر تحميل الأصوات
+function speak(text) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        
+        // محاولة اختيار أفضل صوت فرنسي
+        const voices = window.speechSynthesis.getVoices();
+        const frenchVoice = voices.find(v => v.lang.includes('fr-FR') || v.lang.includes('fr_FR'));
+        
+        if (frenchVoice) msg.voice = frenchVoice;
+        
+        msg.lang = 'fr-FR';
+        msg.rate = 0.85; 
+        msg.pitch = 1;
+        
+        window.speechSynthesis.speak(msg);
+    }
+}
+
+// التأكد من جاهزية الأصوات في متصفحات Chrome
+window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+
+const app = document.getElementById('app');
+
+data.forEach(section => {
+    const sectionDiv = document.createElement('section');
+    sectionDiv.className = 'section-box';
+    
+    sectionDiv.innerHTML = `
+        <div class="section-header">
+            <h2>${section.title}</h2>
+        </div>
+        <div class="grid"></div>
+    `;
+    
+    const grid = sectionDiv.querySelector('.grid');
+    
+    section.words.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Listen to ${item.fr}`);
+        
+        card.onclick = () => speak(item.fr);
+        
+        card.innerHTML = `
+            <div class="fr">${item.fr}</div>
+            <div class="ar">${item.ar}</div>
+            <div class="icon-play">🔊 Click to play</div>
+        `;
+        grid.appendChild(card);
+    });
+    
+    app.appendChild(sectionDiv);
+});
+</script>
+
+</body>
+</html>
